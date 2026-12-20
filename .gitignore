@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# TypeScript and Vite caches
+*.tsbuildinfo
+.vite/

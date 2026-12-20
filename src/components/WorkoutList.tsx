@@ -1,3 +1,4 @@
+import { Link } from 'react-router';
 import type { Workout, WorkoutStatus } from '../types/workout';
 
 const labels: Record<WorkoutStatus, string> = {
@@ -52,7 +53,7 @@ export function WorkoutList({ workouts, date }: Props) {
                 <span>{item.calories} ккал</span>
                 <b className={item.status}>{labels[item.status]}</b>
               </summary>
-              <p><strong>{item.muscleGroup}.</strong> {item.description}</p>
+              <p><strong>{item.muscleGroup}.</strong> {item.description} <Link to={`/workouts/${item.id}`}>Открыть карточку</Link></p>
             </details>
           ))}
         </div>

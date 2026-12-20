@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { PageHeader } from '../components/PageHeader';
 import { WorkoutStats } from '../components/WorkoutStats';
 import { WorkoutList } from '../components/WorkoutList';
 import { CURRENT_DATE } from '../data/mockWorkouts';
@@ -27,19 +26,16 @@ export function HomePage() {
 
   return (
     <>
-      <PageHeader date={CURRENT_DATE} />
-      <main className="wrap">
-        <h1>Дневник тренировок</h1>
-        <p>Следите за выполнением плана и нагрузкой по завершённым занятиям.</p>
-        {isLoading ? (
-          <p role="status">Загрузка...</p>
-        ) : (
-          <>
-            <WorkoutStats workouts={workouts} />
-            <WorkoutList workouts={workouts} date={CURRENT_DATE} />
-          </>
-        )}
-      </main>
+      <h1>Дневник тренировок</h1>
+      <p>Следите за выполнением плана и нагрузкой по завершённым занятиям.</p>
+      {isLoading ? (
+        <p role="status">Загрузка...</p>
+      ) : (
+        <>
+          <WorkoutStats workouts={workouts} />
+          <WorkoutList workouts={workouts} date={CURRENT_DATE} />
+        </>
+      )}
     </>
   );
 }

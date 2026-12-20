@@ -79,3 +79,24 @@ details p { padding: 0 20px 16px; font-size: 14px; }
   summary span { order: 2; }
   summary::after { margin-left: auto; }
 }
+
+a { color: #09694e; text-underline-offset: 3px; }
+nav { background: white; border-bottom: 1px solid var(--line); }
+nav .wrap, .actions, .row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 24px; }
+nav a, .button, .row { text-decoration: none; font-weight: 600; }
+nav a { color: var(--muted); padding: 12px 0; border-bottom: 3px solid transparent; }
+nav a:hover, nav a.active { color: #09694e; border-color: #118362; }
+.actions, .row { justify-content: space-between; }
+.button { background: #09694e; color: white; padding: 10px 16px; border-radius: 10px; }
+.button:hover { background: #064e3a; }
+.row { padding: 16px 20px; }
+.row + .row { border-top: 1px solid var(--line); }
+.row:hover { background: #effbf6; }
+.row span { color: var(--muted); font-size: 14px; font-weight: 400; }
+.panel { display: grid; justify-items: start; gap: 14px; padding: 24px; background: white;
+  border: 1px solid var(--line); border-radius: 16px; }
+@media (max-width: 660px) {
+  nav .wrap { display: grid; grid-template-columns: auto auto; gap: 0 10px; font-size: 14px; }
+  nav a { padding: 8px 0; }
+  .panel { padding: 16px; }
+}
