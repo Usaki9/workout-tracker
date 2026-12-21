@@ -1,8 +1,7 @@
-import type { Workout } from '../types/workout';
+import type { Workout } from '../src/types/workout.ts';
 
-export const CURRENT_DATE = '2026-10-15';
 
-export const mockWorkouts: Workout[] = [
+export const workouts: Workout[] = [
   {
     id: 'wrk-01',
     title: 'Грудь и трицепс (база)',

@@ -116,3 +116,18 @@ nav a:hover, nav a.active { color: #09694e; border-color: #118362; }
   .row { gap: 14px; padding: 16px; }
   .row .favorite { width: 100%; }
 }
+
+.pagination { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.pagination a {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.pagination a:hover { border-color: #09694e; }
+.pagination [aria-current] { background: #09694e; color: white; }

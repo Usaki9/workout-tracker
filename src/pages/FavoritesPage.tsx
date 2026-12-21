@@ -1,11 +1,17 @@
+import { getFavorites } from '../api/api';
+import { useLoad } from '../hooks/useLoad';
+import { RequestError } from '../components/RequestError';
 import { Link } from 'react-router';
 import { WorkoutCard } from '../components/WorkoutCard';
 import { useFavorites } from '../context/useFavorites';
-import { mockWorkouts } from '../data/mockWorkouts';
 
 export function FavoritesPage() {
   const { favoriteIds, addFavorite, removeFavorite } = useFavorites();
-  const favorites = mockWorkouts.filter((workout) => favoriteIds.includes(workout.id));
+
+  const { data: favorites, loading, error, retry } = useLoad(getFavorites, favoriteIds);
+
+  if (loading) return <p role="status">Загрузка...</p>;
+  if (error) return <RequestError error={error} onRetry={retry} />;
 
   return (
     <>

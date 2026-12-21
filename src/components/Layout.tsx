@@ -1,6 +1,6 @@
 import { useFavorites } from '../context/useFavorites';
 import { NavLink, Outlet } from 'react-router';
-import { CURRENT_DATE } from '../data/mockWorkouts';
+import { CURRENT_DATE } from '../config';
 import { PageHeader } from './PageHeader';
 
 export function Layout() {

@@ -1,18 +1,22 @@
+import { getWorkout } from '../api/api';
+import { useLoad } from '../hooks/useLoad';
+import { RequestError } from '../components/RequestError';
 import { useFavorites } from '../context/useFavorites';
 import { WorkoutCard } from '../components/WorkoutCard';
 import { Link, useParams } from 'react-router';
-import { mockWorkouts } from '../data/mockWorkouts';
 
 export function WorkoutPage() {
   const { favoriteIds, addFavorite } = useFavorites();
-  const { workoutId } = useParams();
-  const workout = mockWorkouts.find((item) => item.id === workoutId);
-  if (!workout) {
+  const { workoutId = '' } = useParams();
+  const { data: workout, loading, error, retry } = useLoad(getWorkout, workoutId);
+
+  if (loading) return <p role="status">Загрузка...</p>;
+  if (error) {
     return (
-      <div className="panel">
-        <h1>Тренировка не найдена</h1>
-        <Link to="/workouts">К списку тренировок</Link>
-      </div>
+      <>
+        <Link to="/workouts">← К списку тренировок</Link>
+        <RequestError error={error} onRetry={retry} />
+      </>
     );
   }
 

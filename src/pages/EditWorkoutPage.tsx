@@ -1,11 +1,21 @@
+import { getWorkout } from '../api/api';
+import { useLoad } from '../hooks/useLoad';
+import { RequestError } from '../components/RequestError';
 import { Link, useParams } from 'react-router';
-import { mockWorkouts } from '../data/mockWorkouts';
-import { NotFoundPage } from './NotFoundPage';
 
 export function EditWorkoutPage() {
-  const { workoutId } = useParams();
-  const workout = mockWorkouts.find((item) => item.id === workoutId);
-  if (!workout) return <NotFoundPage />;
+  const { workoutId = '' } = useParams();
+  const { data: workout, loading, error, retry } = useLoad(getWorkout, workoutId);
+
+  if (loading) return <p role="status">Загрузка...</p>;
+  if (error) {
+    return (
+      <>
+        <Link to="/workouts">← К списку тренировок</Link>
+        <RequestError error={error} onRetry={retry} />
+      </>
+    );
+  }
 
   return (
     <div className="panel">
