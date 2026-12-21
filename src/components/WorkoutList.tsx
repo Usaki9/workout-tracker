@@ -1,3 +1,4 @@
+import { useFavorites } from '../context/useFavorites';
 import { Link } from 'react-router';
 import type { Workout, WorkoutStatus } from '../types/workout';
 
@@ -24,6 +25,7 @@ function shortDate(date: string) {
 type Props = { workouts: Workout[]; date: string };
 
 export function WorkoutList({ workouts, date }: Props) {
+  const { favoriteIds } = useFavorites();
   const items = workouts.map((item) => ({ ...item, status: getStatus(item, date) }));
   const urgent = items.filter((item) => item.status === 'today' || item.status === 'overdue');
 
@@ -47,7 +49,7 @@ export function WorkoutList({ workouts, date }: Props) {
             <details key={item.id}>
               <summary>
                 <time dateTime={item.date}>{shortDate(item.date)}</time>
-                <strong>{item.title} {item.isFavorite && <span aria-label="В избранном" role="img">★</span>}</strong>
+                <strong>{item.title} {favoriteIds.includes(item.id) && <span aria-label="В избранном" role="img">★</span>}</strong>
                 <span>{item.category}</span>
                 <span>{item.durationMinutes} мин</span>
                 <span>{item.calories} ккал</span>

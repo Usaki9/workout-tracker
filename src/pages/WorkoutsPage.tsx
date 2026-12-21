@@ -1,7 +1,10 @@
+import { useFavorites } from '../context/useFavorites';
+import { WorkoutCard } from '../components/WorkoutCard';
 import { Link } from 'react-router';
 import { mockWorkouts } from '../data/mockWorkouts';
 
 export function WorkoutsPage() {
+  const { favoriteIds, addFavorite } = useFavorites();
   return (
     <>
       <div className="actions">
@@ -10,10 +13,8 @@ export function WorkoutsPage() {
       </div>
       <div className="plan">
         {mockWorkouts.map((item) => (
-          <Link className="row" key={item.id} to={`/workouts/${item.id}`}>
-            <strong>{item.title}</strong>
-            <span>{item.category} · {item.durationMinutes} мин</span>
-          </Link>
+          <WorkoutCard key={item.id} workout={item}
+            isFavorite={favoriteIds.includes(item.id)} onAdd={addFavorite} />
         ))}
       </div>
     </>

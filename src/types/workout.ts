@@ -12,5 +12,4 @@ export interface Workout {
   calories: number;
   date: string;
   isCompleted: boolean;
-  isFavorite: boolean;
 }

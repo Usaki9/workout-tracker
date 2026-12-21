@@ -1,21 +1,26 @@
+import { useFavorites } from '../context/useFavorites';
+import { WorkoutCard } from '../components/WorkoutCard';
 import { Link, useParams } from 'react-router';
 import { mockWorkouts } from '../data/mockWorkouts';
-import { NotFoundPage } from './NotFoundPage';
 
 export function WorkoutPage() {
+  const { favoriteIds, addFavorite } = useFavorites();
   const { workoutId } = useParams();
   const workout = mockWorkouts.find((item) => item.id === workoutId);
-  if (!workout) return <NotFoundPage />;
+  if (!workout) {
+    return (
+      <div className="panel">
+        <h1>Тренировка не найдена</h1>
+        <Link to="/workouts">К списку тренировок</Link>
+      </div>
+    );
+  }
 
   return (
     <>
       <Link to="/workouts">← К списку тренировок</Link>
-      <section className="panel">
-        <p>Карточка тренировки · {workout.category} · {workout.durationMinutes} мин</p>
-        <h1>{workout.title}</h1>
-        <p>{workout.description}</p>
-        <Link className="button" to="edit">Редактировать</Link>
-      </section>
+      <WorkoutCard workout={workout} detailed
+        isFavorite={favoriteIds.includes(workout.id)} onAdd={addFavorite} />
     </>
   );
 }

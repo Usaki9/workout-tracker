@@ -100,3 +100,19 @@ nav a:hover, nav a.active { color: #09694e; border-color: #118362; }
   nav a { padding: 8px 0; }
   .panel { padding: 16px; }
 }
+
+.count { display: inline-block; min-width: 24px; text-align: center; background: #def7ed;
+  color: #09694e; border-radius: 16px; font-size: 14px; }
+.row { border-radius: 0; font-size: 16px; }
+.row a { display: grid; gap: 4px; flex: 1 1 250px; color: inherit; text-decoration: none; }
+.row a:hover strong { text-decoration: underline; }
+.favorite { font: inherit; font-size: 14px; font-weight: 600; color: #09694e; cursor: pointer;
+  padding: 10px 16px; border: 1px solid #89baa9; border-radius: 10px; background: white; }
+.favorite:hover { background: #def7ed; }
+.favorite:disabled { background: #def7ed; border-color: transparent; cursor: default; }
+.remove { color: #9d3a1c; border-color: #ecc5b6; }
+.remove:hover { background: #ffebe1; }
+@media (max-width: 660px) {
+  .row { gap: 14px; padding: 16px; }
+  .row .favorite { width: 100%; }
+}

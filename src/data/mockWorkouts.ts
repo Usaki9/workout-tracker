@@ -13,7 +13,6 @@ export const mockWorkouts: Workout[] = [
     calories: 460,
     date: '2026-10-12',
     isCompleted: true,
-    isFavorite: true,
   },
   {
     id: 'wrk-02',
@@ -25,7 +24,6 @@ export const mockWorkouts: Workout[] = [
     calories: 520,
     date: '2026-10-13',
     isCompleted: true,
-    isFavorite: false,
   },
   {
     id: 'wrk-03',
@@ -37,7 +35,6 @@ export const mockWorkouts: Workout[] = [
     calories: 140,
     date: '2026-10-14',
     isCompleted: false,
-    isFavorite: false,
   },
   {
     id: 'wrk-04',
@@ -49,7 +46,6 @@ export const mockWorkouts: Workout[] = [
     calories: 430,
     date: '2026-10-15',
     isCompleted: false,
-    isFavorite: true,
   },
   {
     id: 'wrk-05',
@@ -61,7 +57,6 @@ export const mockWorkouts: Workout[] = [
     calories: 95,
     date: '2026-10-15',
     isCompleted: true,
-    isFavorite: false,
   },
   {
     id: 'wrk-06',
@@ -73,7 +68,6 @@ export const mockWorkouts: Workout[] = [
     calories: 540,
     date: '2026-10-17',
     isCompleted: false,
-    isFavorite: true,
   },
   {
     id: 'wrk-07',
@@ -85,19 +79,17 @@ export const mockWorkouts: Workout[] = [
     calories: 480,
     date: '2026-10-18',
     isCompleted: false,
-    isFavorite: false,
   },
   {
     id: 'wrk-08',
     title: 'Велотренажёр (восстановительная)',
-    description: 'Ровный темп на пульсе 130–135 уд/мин.',
+    description: 'Ровный темп на пульсе 130-135 уд/мин.',
     category: 'Кардио',
     muscleGroup: 'Ноги и сердце',
     durationMinutes: 50,
     calories: 390,
     date: '2026-10-19',
     isCompleted: false,
-    isFavorite: false,
   },
   {
     id: 'wrk-09',
@@ -109,7 +101,6 @@ export const mockWorkouts: Workout[] = [
     calories: 370,
     date: '2026-10-21',
     isCompleted: false,
-    isFavorite: false,
   },
   {
     id: 'wrk-10',
@@ -121,6 +112,5 @@ export const mockWorkouts: Workout[] = [
     calories: 150,
     date: '2026-10-22',
     isCompleted: false,
-    isFavorite: true,
   },
 ];

@@ -8,12 +8,14 @@ import { EditWorkoutPage } from './pages/EditWorkoutPage';
 import { AnalyticsPage } from './pages/AnalyticsPage';
 import { PlannerPage } from './pages/PlannerPage';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { FavoritesPage } from './pages/FavoritesPage';
 import './App.css';
 
 export default function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
+        <Route path="favorites" element={<FavoritesPage />} />
         <Route index element={<HomePage />} />
         <Route path="workouts" element={<WorkoutsPage />} />
         <Route path="workouts/new" element={<NewWorkoutPage />} />
